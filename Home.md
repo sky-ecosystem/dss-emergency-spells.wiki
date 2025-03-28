@@ -8,16 +8,16 @@ Prerequisites:
     
 Emergency spell contract addresses can be checked in the [chainlog](https://chainlog.makerdao.com/). You can search the chainlog for the contract name, then click on Etherscan to open it there. Names/addresses are below:
 
-    EMSP_CLIP_BREAKER_FAB   = 0x867852D30bb3CB1411fB4e404FAE28EF742b1023;
-    EMSP_LINE_WIPE_FAB      = 0x8646F8778B58a0dF118FacEdf522181bA7277529;
-    EMSP_LITE_PSM_HALT_FAB  = 0xB261b73698F6dBC03cB1E998A3176bdD81C3514A;
-    EMSP_SPLITTER_STOP      = 0x12531afC02aC18a9597Cfe8a889b7B948243a60b;
+	EMSP_CLIP_BREAKER_FAB   = 0x867852D30bb3CB1411fB4e404FAE28EF742b1023;
+	EMSP_LINE_WIPE_FAB  	= 0x8646F8778B58a0dF118FacEdf522181bA7277529;
+	EMSP_LITE_PSM_HALT_FAB  = 0xB261b73698F6dBC03cB1E998A3176bdD81C3514A;
+	EMSP_SPLITTER_STOP  	= 0x12531afC02aC18a9597Cfe8a889b7B948243a60b;
 
 # General Steps for Using Emergency Spells
 
 ## 1. GroupedLineWipeSpell
 
-This spell will perform an Auto Line MOM Wipe (set debt ceiling to zero) on a set group of Ilks. It can be used if a collateral fails (i.e.: A stablecoin depegs, the protocol that provides the token is hacked, etc.). Users will still be able to exit their positions, but no debt will be allowed to be created for the collateral. 
+This spell will perform an Auto Line MOM Wipe (set debt ceiling to zero) on a set group of Ilks. It can be used if a collateral fails (i.e.: A stablecoin depegs, the protocol that provides the token is hacked, etc.). Users will still be able to exit their positions, but no debt will be allowed to be created for the collateral.
 
 1. To create a spell, head to the GroupedLineWipeSpell on Etherscan.
 
@@ -107,7 +107,7 @@ Arrays on Etherscan are declared as above, the example includes ETH-A and ETH-B.
 ## 4. MultiClipBreakerSpell
 This emergency spell will freeze liquidations for all collaterals.
 
-This one does not requires a deployment as the one above, the spell is already deployed at MultiClipBreakerSpell.
+This one does not require a deployment as the one above, the spell is already deployed at MultiClipBreakerSpell.
 
 1. Fetch the MultiClipBreakerSpell from chainlog.
 
@@ -129,7 +129,7 @@ The process is the same as in single collateral spells seen previously.
 
 3. Connect your wallet of choice by the button `Connect to Web3`. The button icon will change to green and you should see your address in it.
 
-4. Fill the `ilk (bytes32)` field with the collateral that needs to the autoline to be wiped. Notice that the field has a bytes32 type, so you will need to convert the readable string collateral name to bytes32. There are several ways of doing this, the easiest is using any of the available online converters. We will be using [Web3 type converter] (https://web3-type-converter.onbrn.com/) here:
+4. Fill the `ilk (bytes32)` field with the collateral that needs the autoline to be wiped. Notice that the field has a bytes32 type, so you will need to convert the readable string collateral name to bytes32. There are several ways of doing this, the easiest is using any of the available online converters. We will be using [Web3 type converter] (https://web3-type-converter.onbrn.com/) here:
 
 ![image](https://hackmd.io/_uploads/B1lOTKWFR.png)
 
@@ -153,7 +153,7 @@ The above is a conversion for "ETH-A". Make sure to select `bytes32/hex` in the 
 
 This emergency spell will freeze all OSMs (delayed price feeds). If the oracle price provider fails for some reason, governance can act before the OSM registers the next price, allowing for the problem to be fixed with no impact on the system.
 
-This one does not requires a deployment as the one above, the spell is already deployed at MultiOsmStopSpell.
+This one does not require a deployment as the one above, the spell is already deployed at MultiOsmStopSpell.
 
 1. Fetch the MultiOsmStopSpell from chainlog.
 
@@ -175,7 +175,7 @@ The process is the same as in single collateral spells seen previously.
 
 3. Connect your wallet of choice by the button `Connect to Web3`. The button icon will change to green and you should see your address in it.
 
-4. Fill the `ilk (bytes32)` field with the collateral that needs to the autoline to be wiped. Notice that the field has a bytes32 type, so you will need to convert the readable string collateral name to bytes32. There are several ways of doing this, the easiest is using any of the available online converters. We will be using [Web3 type converter](https://web3-type-converter.onbrn.com/) here:
+4. Fill the `ilk (bytes32)` field with the collateral that needs the ddm to be disabled. Notice that the field has a bytes32 type, so you will need to convert the readable string collateral name to bytes32. There are several ways of doing this, the easiest is using any of the available online converters. We will be using [Web3 type converter](https://web3-type-converter.onbrn.com/) here:
 
 ![image](https://hackmd.io/_uploads/B1GMcTZKC.png)
 
@@ -237,11 +237,21 @@ The Lite PSM could be halted by a number of reasons:
 
 ## 9. SplitterStopSpell
 
-This emergency spell will Will disable the Splitter (Smart Burn Engine, former Flap auctions).
+This emergency spell will disable the Splitter (Smart Burn Engine, former Flap auctions).
 
-This one does not requires a deployment as the one above, the spell is already deployed at SplitterStopSpell.
+This one does not require a deployment as the one above, the spell is already deployed at SplitterStopSpell.
 
 1. Fetch the SplitterStopSpell from chainlog.
+
+2. Communicate to the community so voting starts.
+
+## 10. SPBEAMHaltSpell
+
+This emergency spell will halt the Stability Parameter Bounded External Access Module. The module will stop setting rates in the system. This spell will not touch on the rates, so they will remain the same until governance updates them through the Spell process.
+
+This spell does not require a deployment as the one above, the spell is already deployed at SPBEAMHaltSpell.
+
+1. Fetch the SPBEAMHaltSpell from chainlog.
 
 2. Communicate to the community so voting starts.
 
@@ -259,7 +269,7 @@ Send the bytes32 values to the instructor.
 
 ## Spell address generation
 
-These are mock contracts deployed at the Sepolia network, go through the instructions, and send back one spell address for each item to the instructor (the addresses you'd communicate the comunity to vote on), please also send the address you used to sign the transactions. 
+These are mock contracts deployed at the Sepolia network, go through the instructions, and send back one spell address for each item to the instructor (the addresses you'd communicate the comunity to vote on), please also send the address you used to sign the transactions.
 
 For single collateral spells, use a collateral not used on the examples and previous exercise. For the exercise you can make up a collateral name (ie: PEPE-A), but on mainnet an incorrect collateral name will cause the transaction to revert. For the PSM spell any address can be used. Also send to the instructor the collateral name of your choice.
 
@@ -274,9 +284,9 @@ For a full list of collaterals (Ilks) check [MakerBurn](https://makerburn.com/#/
 - SingleDdmDisableSpell: 0x26BF7a45fE1d223614FE569b42295a8Af0875a43
 - SingleLitePsmHaltSpellFactory: 0xDf1BC3dFBdCc0883EE4123a9E4C658f541e0791f
 - SplitterStopSpell: 0xA872621864FD0026b610f25746743B5932Af5cDe
+- SPBEAMHaltSpell: 0xc2E3333D530d6EB03629056280C009db66d8f5D5
 
 ### Sepolia Faucets:
 https://faucetlink.to/sepolia
 
 Etherscan: https://sepolia.etherscan.io
-
